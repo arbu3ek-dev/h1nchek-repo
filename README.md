@@ -1,55 +1,42 @@
 # h1nchek-repo
 
-A collection of custom KitsuneT plugins, featuring open-source Android extensions, tools, and experimental features.
+A collection of custom Android client plugins, tools, and experimental extensions maintained by arbu3ek-dev.
 
 ## Overview
 
-The goal of this project is to maintain a centralized collection of plugins with accessible source code, documentation, and release history.
+The repository keeps plugin source code, manifests, documentation, and release history in one place. Each plugin is maintained as an independent component and has its own host application, package format, requirements, and release cycle.
 
-Each plugin is maintained as an independent component and may have its own requirements, features, and release cycle.
+## Supported ecosystems
 
-## Plugins
+| Host | Package | Installation |
+|---|---|---|
+| KitsuTube | .kplugin | KitsuTube settings → Plugins → Install from file |
+| KitsuneT | .mtp | KitsuneT plugin manager |
 
-Coming soon.
+Do not mix package formats or APIs. Follow the individual plugin documentation.
+
+## KitsuTube plugins
+
+- [Advanced UI Core](plugins/advanced-ui-core/README.md) — shared action registry and experimental in-client UI integration.
+- [Advanced CopyPaste](plugins/advanced-copypaste/README.md) — timestamped video links and local copy history; requires Advanced UI Core.
+
+Advanced UI Core currently uses a heuristic View-tree integration because KitsuTube API 1 has no public share-menu extension callback. Its menu placement is experimental and has not yet been device-tested.
 
 ## Installation
 
-1. Download the `.mtp` package from the desired plugin's GitHub Release.
-2. Open TikTok and navigate to **Settings and privacy → KitsuneT → Plugins**.
-3. Select **Install a plugin** and choose the downloaded package.
-4. Enable the plugin in the plugin manager.
+Download the package from the relevant plugin's GitHub Release and follow its README. Install required companion plugins first.
 
-Plugins are installed disabled by default. Check the individual plugin documentation for compatibility requirements and additional instructions.
+## Security
 
-## Warning!
-
-KitsuneT plugins execute within the host application's process and may have access to resources available to that process.
-
-Only install plugins from sources you trust. Review the source code and permissions before installing.
+Plugins execute inside the host application's process and may have access to resources available to that process. Only install plugins from sources you trust. Review source code, dependencies, and requested permissions before installing.
 
 ## Contributing
 
-Contributions are always welcome!
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for ways to get started.
-
-## Contributors
-
-Contributors will be acknowledged here for their accepted contributions.
-
-## Plugin Authors
-
-Individual plugin authors and their respective contributions are credited in each plugin's documentation and metadata.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines. Include the target host, package format, API version, compatibility notes, and test evidence in every plugin contribution.
 
 ## Authors
 
-**Project Maintainer**
-
-**arbu3ek-dev**
-
-Creator and maintainer of h1nchek-repo.
-
-Responsible for project direction, repository maintenance, plugin development, documentation, and releases.
+**arbu3ek-dev** — creator and maintainer of h1nchek-repo.
 
 GitHub: [@arbu3ek-dev](https://github.com/arbu3ek-dev)  
 Telegram: [@h1nchek](https://t.me/h1nchek)
@@ -57,3 +44,5 @@ Telegram: [@h1nchek](https://t.me/h1nchek)
 ## License
 
 [MIT](LICENSE)
+
+The repository license applies to original project code. Third-party code and assets remain subject to their respective licenses.
