@@ -1,0 +1,9 @@
+{
+  "id": "advanced-ui-core",
+  "name": "Advanced UI Core",
+  "version": "0.1.0",
+  "author": "arbu3ek-dev",
+  "description": "Shared UI action registry and experimental in-client interface integration for KitsuTube plugins.",
+  "main": "dev.arbu3ek.advanceduicore.AdvancedUiCore",
+  "api": 1
+}
