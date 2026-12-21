@@ -115,7 +115,7 @@ public final class AdvancedUiCore extends Plugin {
             if (!(candidate.getParent() instanceof ViewGroup)) break;
             candidate = (ViewGroup) candidate.getParent();
         }
-        return (ViewGroup) anchor.getParent();
+        return null;
     }
 
     private TextView findShareLabel(View view) {
