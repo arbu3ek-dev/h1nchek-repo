@@ -1,0 +1,42 @@
+# Build outputs
+build/
+dist/
+out/
+*.class
+*.dex
+*.apk
+*.aab
+*.mtp
+*.mpatch
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Java / Gradle
+.gradle/
+.idea/
+*.iml
+
+# IDE
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
