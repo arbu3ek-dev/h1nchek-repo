@@ -27,6 +27,7 @@ public final class AdvancedUiCore extends Plugin {
     public static final String ACTION_INVOKE = "dev.arbu3ek.advancedui.ACTION_INVOKE";
     public static final String EXTRA_ACTION_ID = "action_id";
     private static final String VIEW_MARKER = "advanced-ui-core:injected";
+    private static final long REGISTRATION_TTL_MS = 24L * 60L * 60L * 1000L;
     private static final String[] SHARE_LABELS = {
             "share", "поделиться", "copy link", "копировать ссылку"
     };
@@ -74,6 +75,10 @@ public final class AdvancedUiCore extends Plugin {
             String title = (String) entry.getValue();
             if (actionId.isEmpty() || title.trim().isEmpty()) continue;
             if (!prefs.getBoolean("action." + actionId + ".enabled", true)) continue;
+            long lastSeen = prefs.getLong("action." + actionId + ".last_seen", 0L);
+            if (lastSeen == 0L || System.currentTimeMillis() - lastSeen > REGISTRATION_TTL_MS) {
+                continue;
+            }
 
             String marker = VIEW_MARKER + ":" + actionId;
             if (containsMarker(target, marker)) continue;
