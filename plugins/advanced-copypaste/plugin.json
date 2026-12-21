@@ -1,0 +1,9 @@
+{
+  "id": "advanced-copypaste",
+  "name": "Advanced CopyPaste",
+  "version": "0.1.0",
+  "author": "arbu3ek-dev",
+  "description": "Copy timestamped YouTube links and manage copied-link history. Requires Advanced UI Core.",
+  "main": "dev.arbu3ek.advancedcopypaste.AdvancedCopyPaste",
+  "api": 1
+}

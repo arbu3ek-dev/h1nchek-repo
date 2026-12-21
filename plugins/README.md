@@ -1,23 +1,28 @@
 # Plugins
 
-This directory contains the source code and documentation for KitsuneT plugins maintained in this repository.
+Each plugin lives in its own directory and must document its host application, plugin API, package format, dependencies, and build process.
 
-## Available Plugins
+## KitsuTube
 
-- [Advanced CopyPaste](advanced-copypaste/README.md) — timestamped video links, video-link clipboard history, and integrated client UI.
+- [Advanced UI Core](advanced-ui-core/README.md) — shared UI action registry and experimental in-client share-surface integration.
+- [Advanced CopyPaste](advanced-copypaste/README.md) — timestamped links and local history. Requires Advanced UI Core.
 
-Each plugin should have its own directory:
+KitsuTube packages use the .kplugin format. Build them against the matching KitsuTube source checkout and API.
 
-```text
-plugins/
-└── plugin-name/
-    ├── src/
-    ├── manifest.json
-    └── README.md
-```
+## KitsuneT
 
-The exact source layout may vary depending on the plugin and its build system.
+KitsuneT plugins use the separate .mtp format and KitsuneT plugin API. They must be documented and built independently; do not reuse KitsuTube manifests or binaries.
 
-Compiled `.mtp` packages are distributed through GitHub Releases rather than committed to the repository.
+## Suggested layout
 
-See the KitsuneT plugin documentation and the individual plugin README for build and compatibility details.
+    plugins/
+    ├── advanced-ui-core/
+    │   ├── AdvancedUiCore.java
+    │   ├── plugin.json
+    │   └── README.md
+    └── advanced-copypaste/
+        ├── AdvancedCopyPaste.java
+        ├── plugin.json
+        └── README.md
+
+Compiled packages are distributed through GitHub Releases rather than committed to the repository.

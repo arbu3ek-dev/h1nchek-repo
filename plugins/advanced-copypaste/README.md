@@ -1,18 +1,35 @@
 # Advanced CopyPaste
 
-Advanced CopyPaste is a KitsuneT plugin focused on copying and managing video links.
+Advanced CopyPaste adds a dedicated action to the KitsuTube in-app share surface through Advanced UI Core.
 
-## Planned Features
+## Features
 
-- **Timestamped video links** — copy a video link with its current playback timestamp.
-- **Video link clipboard** — view and manage a convenient history of copied video links.
-- **Integrated client UI** — provide an in-client button instead of a floating overlay.
-- **Polished interface** — follow the host client's visual language for a consistent experience.
+- Copy the current video's URL with its playback timestamp.
+- Keep a local history of up to 30 copied links.
+- Re-copy an item from the history screen.
+- Clear the history.
+- No floating overlay.
 
-## Status
+## Requirements
 
-Plugin documentation and feature overview. Source code, manifest, compatibility requirements, and build instructions will be added when the implementation is imported into this repository.
+- KitsuTube plugin API 1
+- YouTube base 21.35.448
+- Advanced UI Core 0.1.0 or later
 
-## Distribution
+Install Advanced UI Core first, then Advanced CopyPaste. The feature plugin registers its action through the Core shared-preferences contract and receives action events through a package-scoped, non-exported broadcast receiver.
 
-Release packages use the KitsuneT `.mtp` format and should be published through GitHub Releases.
+## Important status note
+
+The feature logic and Core integration contract are implemented in source. The actual button placement depends on Advanced UI Core's experimental View-tree heuristic. It has not yet been verified on a running KitsuTube 21.35.448 installation, so this is not a tested release.
+
+## Build
+
+From the KitsuTube source checkout:
+
+    python plugins/build.py plugins/advanced-copypaste
+
+The output is plugins/dist/advanced-copypaste.kplugin.
+
+## Data
+
+Copied-link history is stored locally in the plugin's own SharedPreferences. No network requests or external analytics are used.
