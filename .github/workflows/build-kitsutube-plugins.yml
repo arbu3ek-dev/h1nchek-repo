@@ -20,7 +20,7 @@ jobs:
       - name: Check out plugin repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.ref }}
           path: plugin-repo
 
       - name: Check out KitsuTube build environment
