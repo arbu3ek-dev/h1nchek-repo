@@ -2,6 +2,10 @@
 
 This directory contains the source code and documentation for KitsuneT plugins maintained in this repository.
 
+## Available Plugins
+
+- [Advanced CopyPaste](advanced-copypaste/README.md) — timestamped video links, video-link clipboard history, and integrated client UI.
+
 Each plugin should have its own directory:
 
 ```text
