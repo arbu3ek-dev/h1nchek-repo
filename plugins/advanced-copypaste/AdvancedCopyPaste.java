@@ -25,6 +25,7 @@ public final class AdvancedCopyPaste extends Plugin {
     private String videoId;
     private String videoTitle = "YouTube video";
     private long positionMs;
+    private boolean hasPlaybackPosition;
     private BroadcastReceiver receiver;
 
     @Override
@@ -40,11 +41,15 @@ public final class AdvancedCopyPaste extends Plugin {
         videoId = id;
         videoTitle = title == null ? "YouTube video" : title;
         positionMs = 0L;
+        hasPlaybackPosition = false;
     }
 
     @Override
     public void onPlayback(String id, boolean playing, long positionMs) {
-        if (id != null && id.equals(videoId)) this.positionMs = Math.max(0L, positionMs);
+        if (id != null && id.equals(videoId)) {
+            this.positionMs = Math.max(0L, positionMs);
+            hasPlaybackPosition = true;
+        }
     }
 
     @Override
@@ -91,7 +96,7 @@ public final class AdvancedCopyPaste extends Plugin {
             return;
         }
 
-        long currentMs = Math.max(0L, positionMs > 0L ? positionMs : host.positionMs());
+        long currentMs = Math.max(0L, hasPlaybackPosition ? positionMs : host.positionMs());
         long seconds = currentMs / 1000L;
         String url = "https://youtu.be/" + id + "?t=" + seconds;
 
