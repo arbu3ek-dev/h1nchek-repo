@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
@@ -12,8 +11,6 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.Locale;
 
@@ -35,6 +32,7 @@ public final class AdvancedUiCore extends Plugin {
     };
 
     private Host host;
+    private ViewTreeObserver attachedObserver;
     private ViewTreeObserver.OnGlobalLayoutListener layoutListener;
 
     @Override
@@ -48,9 +46,10 @@ public final class AdvancedUiCore extends Plugin {
         if (activity == null || activity.isFinishing()) return;
         final View decor = activity.getWindow().getDecorView();
         ViewTreeObserver observer = decor.getViewTreeObserver();
-        if (layoutListener != null && observer.isAlive()) {
-            observer.removeOnGlobalLayoutListener(layoutListener);
+        if (attachedObserver != null && attachedObserver.isAlive() && layoutListener != null) {
+            attachedObserver.removeOnGlobalLayoutListener(layoutListener);
         }
+        attachedObserver = observer;
         layoutListener = () -> injectRegisteredActions(activity, decor);
         if (observer.isAlive()) observer.addOnGlobalLayoutListener(layoutListener);
         injectRegisteredActions(activity, decor);
@@ -83,7 +82,6 @@ public final class AdvancedUiCore extends Plugin {
             button.setText(title);
             button.setAllCaps(false);
             button.setTag(marker);
-            button.setTextColor(Color.WHITE);
             button.setOnClickListener(view -> dispatch(activity, actionId));
 
             int height = (int) (48 * activity.getResources().getDisplayMetrics().density);
@@ -121,7 +119,9 @@ public final class AdvancedUiCore extends Plugin {
             if (value != null) {
                 String text = value.toString().trim().toLowerCase(Locale.ROOT);
                 for (String label : SHARE_LABELS) {
-                    if (text.equals(label)) return (TextView) view;
+                    if (text.equals(label) || text.startsWith(label + " ")) {
+                        return (TextView) view;
+                    }
                 }
             }
         }
