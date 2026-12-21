@@ -37,6 +37,11 @@ public final class AdvancedCopyPaste extends Plugin {
     }
 
     @Override
+    public void onScreen(Activity activity) {
+        registerCoreAction();
+    }
+
+    @Override
     public void onVideo(String id, String title) {
         videoId = id;
         videoTitle = title == null ? "YouTube video" : title;
@@ -49,6 +54,7 @@ public final class AdvancedCopyPaste extends Plugin {
         if (id != null && id.equals(videoId)) {
             this.positionMs = Math.max(0L, positionMs);
             hasPlaybackPosition = true;
+            touchCoreAction();
         }
     }
 
@@ -64,6 +70,14 @@ public final class AdvancedCopyPaste extends Plugin {
         core.edit()
                 .putString("action." + ACTION_ID + ".title", "Advanced CopyPaste")
                 .putBoolean("action." + ACTION_ID + ".enabled", true)
+                .putLong("action." + ACTION_ID + ".last_seen", System.currentTimeMillis())
+                .apply();
+    }
+
+    private void touchCoreAction() {
+        host.context().getSharedPreferences(CORE_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putLong("action." + ACTION_ID + ".last_seen", System.currentTimeMillis())
                 .apply();
     }
 
