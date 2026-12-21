@@ -1,0 +1,62 @@
+name: Build KitsuTube plugins
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - feature/advanced-ui-core
+    paths:
+      - "plugins/**"
+      - ".github/workflows/build-kitsutube-plugins.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out plugin repository
+        uses: actions/checkout@v4
+        with:
+          path: plugin-repo
+
+      - name: Check out KitsuTube build environment
+        uses: actions/checkout@v4
+        with:
+          repository: siggmaez/KitsuTube
+          ref: claude/changes
+          path: kitsutube
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+
+      - name: Prepare plugin source
+        run: |
+          cp -R plugin-repo/plugins/advanced-ui-core kitsutube/plugins/
+          cp -R plugin-repo/plugins/advanced-copypaste kitsutube/plugins/
+
+      - name: Build Advanced UI Core
+        working-directory: kitsutube
+        run: python3 plugins/build.py plugins/advanced-ui-core
+
+      - name: Build Advanced CopyPaste
+        working-directory: kitsutube
+        run: python3 plugins/build.py plugins/advanced-copypaste
+
+      - name: Upload plugin packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: kitsutube-plugins
+          path: kitsutube/plugins/dist/*.kplugin
+          if-no-files-found: error
+          retention-days: 14
